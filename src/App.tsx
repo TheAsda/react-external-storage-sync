@@ -1,5 +1,6 @@
 import './App.css';
+import { DatePicker } from './DatePicker';
 
 export function App() {
-  return null;
+  return <DatePicker />;
 }
