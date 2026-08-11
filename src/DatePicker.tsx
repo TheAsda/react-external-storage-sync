@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   eachDayOfInterval,
   endOfMonth,
@@ -21,26 +21,48 @@ export function DatePicker() {
   const selectedDate = useStore(state.selectedDate);
   const isOpen = useStore(state.isOpen);
 
-  const ref = useRef<HTMLDialogElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) {
+  useEffect(() => {
+    const popover = popoverRef.current;
+    if (!popover) {
       return;
     }
-    if (isOpen) {
-      dialog.showModal();
-    } else {
-      dialog.close();
+    const nativeIsOpen = popover.matches(':popover-open');
+    if (isOpen && !nativeIsOpen) {
+      popover.showPopover();
+    } else if (!isOpen && nativeIsOpen) {
+      popover.hidePopover();
     }
   }, [isOpen]);
+
+  // Native dismissals (light-dismiss, Esc) bypass React state — reconcile here
+  useEffect(() => {
+    const el = popoverRef.current;
+    if (!el) {
+      return;
+    }
+    const onToggle = (event: ToggleEvent) => {
+      const nativeIsOpen = event.newState === 'open';
+      if (state.isOpen.get() !== nativeIsOpen) {
+        if (nativeIsOpen) {
+          state.open();
+        } else {
+          state.close();
+        }
+      }
+    };
+    el.addEventListener('toggle', onToggle);
+    return () => el.removeEventListener('toggle', onToggle);
+  }, [state]);
 
   return (
     <>
       <div className="dp-trigger-wrap">
         <button
+          popoverTarget="dp-popover"
+          popoverTargetAction="toggle"
           className={`dp-trigger${selectedDate ? ' dp-trigger-with-clear' : ''}`}
-          onClick={() => state.open()}
         >
           {selectedDate ? format(selectedDate, 'MMM d, yyyy') : 'Select Date'}
         </button>
@@ -55,9 +77,14 @@ export function DatePicker() {
           </button>
         )}
       </div>
-      <dialog ref={ref} className="dp-dialog">
+      <div
+        id="dp-popover"
+        popover="auto"
+        ref={popoverRef}
+        className="dp-popover"
+      >
         {isOpen && <Calendar state={state} />}
-      </dialog>
+      </div>
     </>
   );
 }

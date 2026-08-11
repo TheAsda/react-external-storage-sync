@@ -41,8 +41,11 @@
   color: #1a1a1a;
 }
 
-.dp-dialog {
-  padding: 0;
+.dp-popover {
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  inset: auto;
+  margin: 0;
   border: 1px solid #e4e7ec;
   border-radius: 10px;
   background: #fff;
