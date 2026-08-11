@@ -11,6 +11,7 @@ import {
 } from 'date-fns';
 import { DatePickerState } from './DatePickerState';
 import { useStore } from './useStore';
+import { useDraggable } from './useDraggable';
 import './DatePicker.css';
 
 const WEEK_STARTS_ON = 1 as const; // Monday
@@ -22,6 +23,7 @@ export function DatePicker() {
   const isOpen = useStore(state.isOpen);
 
   const popoverRef = useRef<HTMLDivElement>(null);
+  const drag = useDraggable();
 
   useEffect(() => {
     const popover = popoverRef.current;
@@ -58,7 +60,11 @@ export function DatePicker() {
 
   return (
     <>
-      <div className="dp-trigger-wrap">
+      <div
+        className="dp-trigger-wrap"
+        style={drag.style}
+        {...drag.handlers}
+      >
         <button
           popoverTarget="dp-popover"
           popoverTargetAction="toggle"
