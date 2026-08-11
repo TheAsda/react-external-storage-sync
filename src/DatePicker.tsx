@@ -37,9 +37,24 @@ export function DatePicker() {
 
   return (
     <>
-      <button className="dp-trigger" onClick={() => state.open()}>
-        {selectedDate ? format(selectedDate, 'MMM d, yyyy') : 'Select Date'}
-      </button>
+      <div className="dp-trigger-wrap">
+        <button
+          className={`dp-trigger${selectedDate ? ' dp-trigger-with-clear' : ''}`}
+          onClick={() => state.open()}
+        >
+          {selectedDate ? format(selectedDate, 'MMM d, yyyy') : 'Select Date'}
+        </button>
+        {selectedDate && (
+          <button
+            type="button"
+            className="dp-clear"
+            aria-label="Clear date"
+            onClick={() => state.clear()}
+          >
+            ✕
+          </button>
+        )}
+      </div>
       <dialog ref={ref} className="dp-dialog">
         {isOpen && <Calendar state={state} />}
       </dialog>

@@ -1,3 +1,8 @@
+.dp-trigger-wrap {
+  position: relative;
+  display: inline-block;
+}
+
 .dp-trigger {
   padding: 8px 14px;
   font: inherit;
@@ -8,8 +13,32 @@
   cursor: pointer;
 }
 
+.dp-trigger-with-clear {
+  padding-right: 32px;
+}
+
 .dp-trigger:hover {
   border-color: #98a2b3;
+}
+
+.dp-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: #667085;
+  line-height: 1;
+}
+
+.dp-clear:hover {
+  background: #f2f4f7;
+  color: #1a1a1a;
 }
 
 .dp-dialog {
